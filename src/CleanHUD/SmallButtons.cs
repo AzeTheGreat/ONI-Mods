@@ -10,11 +10,11 @@ namespace CleanHUD
         static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             return instructions.MethodReplacer(
-                AccessTools.Method(typeof(KIconToggleMenu), nameof(KIconToggleMenu.Setup), new[] { typeof(IList<KIconToggleMenu.ToggleInfo>) }),
+                AccessTools.Method(typeof(KIconToggleMenu), nameof(KIconToggleMenu.Setup), new[] { typeof(List<KIconToggleMenu.ToggleInfo>) }),
                 AccessTools.Method(typeof(SmallButtons), nameof(SmallButtons.SetupWrapper)));
         }
 
-        private static void SetupWrapper(IList<KIconToggleMenu.ToggleInfo> toggleInfo)
+        private static void SetupWrapper(List<KIconToggleMenu.ToggleInfo> toggleInfo)
         {
             if (Options.Opts.UseSmallButtons)
             {
